@@ -13,6 +13,7 @@ const schema = z.object({
   JWT_EXPIRES_IN: z.string().default("7d"),
   GEMINI_API_KEY: z.string().default(""),
   GEMINI_MODEL: z.string().default("gemini-3.8-flash"),
+  TMDB_API_KEY: z.string().default(""),
   OMDB_API_KEY: z.string().default(""),
   FFMPEG_API_KEY: z.string().default(""),
   FFMPEG_API_URL: z.string().default(""),

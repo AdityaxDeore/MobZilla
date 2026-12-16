@@ -1,5 +1,9 @@
 const BASE = import.meta.env.VITE_API || "/api/v1";
 
+export function posterProxyUrl(url) {
+  return `${BASE}/movies/poster-proxy?url=${encodeURIComponent(url)}`;
+}
+
 export async function request(path, options = {}) {
   const headers = new Headers(options.headers || {});
   const token = localStorage.getItem("mz_token");

@@ -6,7 +6,7 @@ import { GeminiIdentification } from "../ai/schemas";
 import { AppError, PermanentError } from "../lib/errors";
 import { prisma } from "../lib/prisma";
 import { redis } from "../lib/redis";
-import { findByTitle } from "../movies/omdb.client";
+import { findByTitle } from "../movies/tmdb.client";
 import { getMovie } from "../movies/movie.service";
 import { MovieView } from "../movies/types";
 import { extractFrames, formatTimestamps, probeVideo } from "../video/ffmpeg";

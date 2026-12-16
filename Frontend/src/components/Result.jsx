@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { posterProxyUrl } from "../api.js";
 import SceneDetective from "./SceneDetective.jsx";
 import SimilarCarousel from "./SimilarCarousel.jsx";
 import ShareModal from "./ShareModal.jsx";
@@ -14,7 +15,7 @@ function Card({ m, extra }) {
           referrerPolicy="no-referrer"
           onError={(e) => {
             if (m.posterUrl && !e.target.src.includes("/movies/poster-proxy")) {
-              e.target.src = `/api/v1/movies/poster-proxy?url=${encodeURIComponent(m.posterUrl)}`;
+              e.target.src = posterProxyUrl(m.posterUrl);
             } else {
               e.target.style.display = "none";
               if (e.target.nextSibling) e.target.nextSibling.style.display = "grid";

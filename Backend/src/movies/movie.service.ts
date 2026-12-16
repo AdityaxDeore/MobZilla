@@ -1,7 +1,7 @@
 import { prisma } from "../lib/prisma";
 import { redis } from "../lib/redis";
 import { AppError } from "../lib/errors";
-import { fetchByImdbId } from "./omdb.client";
+import { fetchByImdbId } from "./tmdb.client";
 import { ALL_FEATURED_IDS, FEATURED } from "./featuredIds";
 import { MovieView } from "./types";
 
@@ -59,7 +59,7 @@ export async function getDiscovery() {
     hidden_gems: await loadIds(FEATURED.hidden_gems)
   };
   if (payload.trending.length + payload.popular_series.length + payload.hidden_gems.length === 0) {
-    throw new AppError(502, "OMDb did not return the featured catalog", "OMDB_UNAVAILABLE");
+    throw new AppError(502, "TMDB did not return the featured catalog", "TMDB_UNAVAILABLE");
   }
   await redis.set("discovery:v1", JSON.stringify(payload), "EX", LIST_TTL_SEC);
   return payload;

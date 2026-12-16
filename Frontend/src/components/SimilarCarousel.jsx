@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { posterProxyUrl } from "../api.js";
 
 export default function SimilarCarousel({ items = [], onSave, saved = [], onSelect }) {
   const scrollRef = useRef(null);
@@ -40,7 +41,7 @@ export default function SimilarCarousel({ items = [], onSave, saved = [], onSele
                     loading="eager"
                     onError={(e) => {
                       if (item.posterUrl && !e.target.src.includes("/movies/poster-proxy")) {
-                        e.target.src = `/api/v1/movies/poster-proxy?url=${encodeURIComponent(item.posterUrl)}`;
+                        e.target.src = posterProxyUrl(item.posterUrl);
                       } else {
                         e.target.style.display = "none";
                         if (e.target.nextSibling) e.target.nextSibling.style.display = "flex";

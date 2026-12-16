@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { searchByDescription } from "../api.js";
+import { posterProxyUrl, searchByDescription } from "../api.js";
 import SceneDetective from "./SceneDetective.jsx";
 
 const EXAMPLE_PROMPTS = [
@@ -131,7 +131,7 @@ export default function SearchDescription({ onSave, saved, onSelectMovie, onSear
                   referrerPolicy="no-referrer"
                   onError={(e) => {
                     if (result.match.posterUrl && !e.target.src.includes("/movies/poster-proxy")) {
-                      e.target.src = `/api/v1/movies/poster-proxy?url=${encodeURIComponent(result.match.posterUrl)}`;
+                      e.target.src = posterProxyUrl(result.match.posterUrl);
                     } else {
                       e.target.style.display = "none";
                     }
@@ -203,7 +203,7 @@ export default function SearchDescription({ onSave, saved, onSelectMovie, onSear
                           referrerPolicy="no-referrer"
                           onError={(e) => {
                             if (alt.posterUrl && !e.target.src.includes("/movies/poster-proxy")) {
-                              e.target.src = `/api/v1/movies/poster-proxy?url=${encodeURIComponent(alt.posterUrl)}`;
+                              e.target.src = posterProxyUrl(alt.posterUrl);
                             } else {
                               e.target.style.display = "none";
                             }

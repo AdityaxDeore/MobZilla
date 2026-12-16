@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { posterProxyUrl } from "../api.js";
 
 // Where each poster sits across the screen, in vw / vh from the center.
 const SLOTS = [[-30, -20], [28, -26], [-24, 26], [32, 22], [-6, -34], [8, 34], [-34, 4], [34, -2], [-18, 12], [18, -14], [-12, -8], [14, 10]];
@@ -103,7 +104,7 @@ export default function Tunnel({ posters }) {
                   loading="eager"
                   onError={(e) => {
                     if (it.posterUrl && !e.target.src.includes("/movies/poster-proxy")) {
-                      e.target.src = `/api/v1/movies/poster-proxy?url=${encodeURIComponent(it.posterUrl)}`;
+                      e.target.src = posterProxyUrl(it.posterUrl);
                     } else {
                       e.target.style.display = "none";
                     }

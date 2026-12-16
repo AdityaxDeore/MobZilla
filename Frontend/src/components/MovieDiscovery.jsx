@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getDiscovery, getRandomMovie } from "../api.js";
+import { getDiscovery, getRandomMovie, posterProxyUrl } from "../api.js";
 
 export default function MovieDiscovery({ onSave, saved = [], onAnalyzeMovie }) {
   const [activeTab, setActiveTab] = useState("trending"); // 'trending' | 'popular_series' | 'hidden_gems' | 'random'
@@ -114,7 +114,7 @@ export default function MovieDiscovery({ onSave, saved = [], onAnalyzeMovie }) {
                   referrerPolicy="no-referrer"
                   onError={(e) => {
                     if (randomPick.posterUrl && !e.target.src.includes("/movies/poster-proxy")) {
-                      e.target.src = `/api/v1/movies/poster-proxy?url=${encodeURIComponent(randomPick.posterUrl)}`;
+                      e.target.src = posterProxyUrl(randomPick.posterUrl);
                     } else {
                       e.target.style.display = "none";
                     }
@@ -192,7 +192,7 @@ export default function MovieDiscovery({ onSave, saved = [], onAnalyzeMovie }) {
                         loading="eager"
                         onError={(e) => {
                           if (movie.posterUrl && !e.target.src.includes("/movies/poster-proxy")) {
-                            e.target.src = `/api/v1/movies/poster-proxy?url=${encodeURIComponent(movie.posterUrl)}`;
+                            e.target.src = posterProxyUrl(movie.posterUrl);
                           } else {
                             e.target.style.display = "none";
                             if (e.target.nextSibling) e.target.nextSibling.style.display = "flex";

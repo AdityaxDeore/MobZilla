@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { posterProxyUrl } from "../api.js";
 
 export default function Watchlist({ list = [], onRemove, onToggleStatus }) {
   const [filter, setFilter] = useState("all"); // 'all' | 'want' | 'watched'
@@ -86,7 +87,7 @@ export default function Watchlist({ list = [], onRemove, onToggleStatus }) {
                       referrerPolicy="no-referrer"
                       onError={(e) => {
                         if (m.posterUrl && !e.target.src.includes("/movies/poster-proxy")) {
-                          e.target.src = `/api/v1/movies/poster-proxy?url=${encodeURIComponent(m.posterUrl)}`;
+                          e.target.src = posterProxyUrl(m.posterUrl);
                         } else {
                           e.target.style.display = "none";
                         }
