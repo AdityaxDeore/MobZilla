@@ -32,7 +32,7 @@ Ever watched a random movie scene on Instagram or YouTube and wondered which mov
 
 MobZilla is an AI-powered movie identification platform that analyzes video clips, extracts meaningful frames, and uses Google's Gemini AI to identify possible movies and TV series.
 
-Instead of blindly trusting AI predictions, MobZilla verifies candidate titles using the OMDb API to improve identification accuracy.
+Instead of blindly trusting AI predictions, MobZilla verifies candidate titles using the TMDB API to improve identification accuracy.
 
 Upload a clip or paste a public YouTube video link, and let MobZilla do the detective work.
 
@@ -42,7 +42,7 @@ Upload a clip or paste a public YouTube video link, and let MobZilla do the dete
 - 🔗 **YouTube Integration:** Identify movies from public YouTube videos and Shorts.
 - 🧠 **AI Scene Recognition:** Google Gemini analyzes extracted video frames.
 - 🎞️ **Frame Extraction:** FFmpeg processes videos and extracts relevant frames.
-- 🔍 **Verified Results:** OMDb validates candidate movie and series titles.
+- 🔍 **Verified Results:** TMDB validates candidate movie and series titles.
 - 🎯 **Multiple Matches:** Get possible identification results instead of relying on a single guess.
 - 👤 **Authentication:** Secure user registration and login with JWT.
 - ❤️ **Watchlist:** Save movies you want to watch or have watched.
@@ -77,7 +77,7 @@ Upload a clip or paste a public YouTube video link, and let MobZilla do the dete
 | Backend | Node.js, Express.js |
 | AI Engine | Google Gemini API |
 | Video Processing | FFmpeg |
-| Movie Database | OMDb API |
+| Movie Database | TMDB API |
 | Database | PostgreSQL |
 | ORM | Prisma |
 | Caching / Queue Infrastructure | Redis |
@@ -95,7 +95,7 @@ flowchart TD
     E --> F[Video Processing]
     F --> G[FFmpeg Frame Extraction]
     G --> H[Google Gemini AI]
-    H --> I[OMDb Verification]
+    H --> I[TMDB Verification]
     I --> J[Result Ranking]
     J --> K[PostgreSQL]
     K --> L[Identification Results]
@@ -108,7 +108,7 @@ flowchart TD
 2. **Processing:** The backend validates the input and creates an identification job.
 3. **Frame Extraction:** FFmpeg extracts representative frames from the video.
 4. **AI Analysis:** Gemini analyzes the frames and suggests possible movie or series titles.
-5. **Verification:** OMDb checks the suggested titles against its movie database.
+5. **Verification:** TMDB checks the suggested titles against its movie database.
 6. **Ranking:** The backend ranks verified candidates.
 7. **Results:** The frontend displays the identification results and relevant movie information.
 
@@ -122,7 +122,7 @@ Make sure you have installed:
 - npm
 - Docker and Docker Compose
 - Google Gemini API key
-- OMDb API key
+- TMDB API key
 
 FFmpeg is required locally unless you use the Docker-based FFmpeg setup.
 
@@ -155,7 +155,7 @@ Configure your environment variables in `backend/.env`:
 ```env
 JWT_SECRET=your_secure_jwt_secret
 GEMINI_API_KEY=your_gemini_api_key
-OMDB_API_KEY=your_omdb_api_key
+TMDB_API_KEY=your_tmdb_api_key
 ```
 
 Keep any additional required variables from `.env.example`, particularly database and Redis connection settings.
