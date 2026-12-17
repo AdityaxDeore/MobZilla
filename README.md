@@ -19,7 +19,8 @@
   <a href="https://github.com/Byte-Hunter1/MobZilla">Repository</a> •
   <a href="#-screenshots">Screenshots</a> •
   <a href="#-installation--setup">Installation</a> •
-  <a href="#-api-endpoints">API</a>
+  <a href="#-api-endpoints">API</a> •
+  <a href="#-contributing--wocs-2026">Contributing</a>
 </p>
 
 ---
@@ -267,6 +268,15 @@ npm run smoke
 - [ ] Add more detailed identification confidence indicators.
 - [ ] Improve recommendation personalization.
 - [ ] Deploy the complete application with Docker.
+
+## 🤝 Contributing & WOCS 2026
+
+We welcome contributions from everyone, including first-time open-source contributors participating in **Winter of Code Social (WOCS) 2026**!
+
+- **Where to Start:** Read the [Contributing Guide](CONTRIBUTING.md) for local setup, branch naming, PR steps, and project conventions.
+- **Find Available Issues:** Browse the [GitHub Issues](https://github.com/Byte-Hunter1/MobZilla/issues) tab—look for issues labeled `wocs` along with difficulty labels (`level 1`, `level 2`, or `level 3`).
+- **WOCS Registration:** If you are participating in WOCS, make sure you are registered at [woc.codesocial.tech](https://woc.codesocial.tech) and join the MobZilla forum inside `#find-a-project` on the [Code Social Discord](https://discord.gg/MSTNyRSPYW).
+- **AI Policy:** AI-assisted coding is **allowed with restrictions**—contributors must fully understand, test, and verify all code they submit. See [CONTRIBUTING.md](CONTRIBUTING.md#ai-usage-policy) for details.
 
 ## 👨‍💻 Author
 
